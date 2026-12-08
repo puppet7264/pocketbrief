@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="把一段乱糟糟的文字变成清楚、漂亮、可分享的小卡片。纯本地运行，内容不上传。">
+  <title>今日小抄 — 把想法整理成卡片</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="今日小抄首页"><span class="brand-mark">✳</span> 今日小抄</a>
+    <span class="privacy"><span class="privacy-dot"></span> 本地运行 · 不上传</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">POCKETBRIEF · FREE & PRIVATE</p>
+      <h1>把脑海里的事，<em>整理成一张卡。</em></h1>
+      <p class="subhead">粘贴笔记、计划或灵感，马上变成清楚又好看的小卡片。</p>
+    </section>
+    <section class="workspace" aria-label="小抄编辑器">
+      <div class="editor-panel">
+        <div class="panel-heading"><div><span class="step">01</span><h2>写下你的内容</h2></div><span class="format-hint">第一行会作为标题</span></div>
+        <label class="sr-only" for="source">输入卡片内容</label>
+        <textarea id="source" maxlength="5000" placeholder="周末去海边&#10;周六 09:30 出发&#10;带水、防晒霜和充电宝&#10;- 先买早餐&#10;[ ] 确认天气" spellcheck="false"></textarea>
+        <div class="editor-bottom"><div class="examples"><span>试试：</span><button data-example="trip" type="button">周末出行</button><button data-example="meeting" type="button">会议纪要</button><button data-example="study" type="button">学习计划</button></div><span id="char-count">0 / 5000</span></div>
+      </div>
+      <div class="preview-panel">
+        <div class="panel-heading"><div><span class="step">02</span><h2>你的分享卡片</h2></div><label class="theme-picker">主题 <select id="theme" aria-label="选择卡片主题"><option value="mint">薄荷绿</option><option value="peach">蜜桃橘</option><option value="lavender">雾紫</option><option value="night">夜幕蓝</option></select></label></div>
+        <div class="card-stage">
+          <article id="card" class="brief-card theme-mint" aria-live="polite">
+            <div class="card-topline"><span class="card-spark">✳</span><span>我的小抄</span></div>
+            <h3 id="card-title">一张清爽的小卡片</h3>
+            <div id="card-content" class="card-content"><p class="empty-hint">在左边写下内容，卡片会即时出现。</p></div>
+            <div class="card-footer"><span>整理一下，轻松一点。</span><span>POCKETBRIEF</span></div>
+          </article>
+        </div>
+        <div class="actions"><button class="button secondary" id="copy-text" type="button">复制文字</button><button class="button secondary" id="copy-link" type="button">复制分享链接</button><button class="button primary" id="download" type="button"><span>↓</span> 下载图片</button></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="how"><div><span class="how-icon">↳</span><strong>不用注册，不装软件。</strong>打开网页就能做。</div><div><span class="how-icon">⌘</span><strong>你的文字留在设备上。</strong>生成和导出均在浏览器本地完成。</div><div><span class="how-icon">↗</span><strong>一键带走。</strong>复制文字、分享链接，或下载图片。</div></section>
+    <footer>免费开源 · MIT License <span>请勿把密码或敏感信息放进分享链接</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
